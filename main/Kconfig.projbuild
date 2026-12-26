@@ -1,0 +1,31 @@
+menu "Mirror clock"
+
+config MIRROR_WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+
+config MIRROR_WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+    help
+        Stored in the device firmware and local sdkconfig. Do not commit credentials.
+
+config MIRROR_NTP_SERVER_1
+    string "Primary NTP server"
+    default "pool.ntp.org"
+
+config MIRROR_NTP_SERVER_2
+    string "Secondary NTP server"
+    default "time.google.com"
+
+config MIRROR_MQTT_BROKER_URI
+    string "MQTT broker URI"
+    default "mqtt://192.168.2.130:1883"
+    help
+        Unauthenticated MQTT over TCP. Protect the broker and network accordingly.
+
+config MIRROR_MQTT_TOPIC
+    string "MQTT clock update topic"
+    default "mirrorclock/sync"
+
+endmenu
